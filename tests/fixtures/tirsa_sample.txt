@@ -1,0 +1,6 @@
+Message Year and Month|Message Week|Incident Number|Corps Area|Province|District|Village|Hamlet|Year|Month|Day|Time of Day|UTM Coordinates|Near Indicator|Quarter of Year|Prioritized Means|Prioritized Actions|Prioritized Objective|Size of Attacking Force|Segment Count|Periodic Set Counter|Primary Subfield Indicator|Means Used Code|Enemy Objective Code|Enemy Action Code|Count of Killed, Wounded, Damaged, or Destroyed|Primary Subfield Indicator2|Means Used Code2|Enemy Objective Code2|Enemy Action Code2|Count of Killed, Wounded, Damaged, or Destroyed2
+6008|39|0001|1|02|05|04|05|66|06|18|2200|YD986057| |3|90|21|399|3|+1|1|+1|90|399|21|004|  |  |   |  |
+6008|39|0002|1|02|03|09|01|66|06|19|2130|YD646445| |3|10|10|399|3|+1|1|+1|10|399|10|001|  |  |   |  |
+6008|39|0003|1|02|05|04|02|66|06|20|2300|YD966043| |3|90|20|399|9|+1|1|+1|90|399|20|002|  |  |   |  |
+6008|39|0004|1|02|05|08|00|66|06|21|0900|        | |3|40|30|399|9|+1|1|+1|40|399|30|001|  |  |   |  |
+6008|39|0005|1|02|09|03|06|66|06|22|2200|YD988146| |3|90|20|399|4|+1|1|+1|90|399|20|001|  |  |   |  |
