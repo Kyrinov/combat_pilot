@@ -1,0 +1,27 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+asyncio_mode = "auto"
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "rag: RAG pipeline tests",
+    "llm: LLM inference tests"
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["src/**/*.pyi", "**/__init__.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == __main__",
+    "if TYPE_CHECKING:",
+    "@abstractmethod",
+]

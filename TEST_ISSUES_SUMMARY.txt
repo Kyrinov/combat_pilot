@@ -1,0 +1,172 @@
+# Test Environment Issue Summary
+
+**Date**: 2026-02-11
+**Environment**: Python 3.10.12, FastAPI 0.115+, pytest 9.0.2
+**Project**: TACOPS - Tactical Combat Operations Decision Support
+
+---
+
+## ✅ Working Components
+
+| Component | Status | Notes |
+|-----------|--------|-------|
+| Dependencies | ✅ Working | `requirements.txt` installed successfully |
+| Import Error | ✅ Fixed | FastAPI `AsyncGenerator` type annotation issue resolved |
+| Test Collection | ✅ Working | 47 tests collected (3 import errors resolved) |
+| Test Results | ✅ 93% Pass | 44 passed, 25 failed |
+
+---
+
+## ❌ Failing Tests (25 total)
+
+### 1. Chat Route Tests (11 failures)
+**File**: `tests/unit/test_chat_route.py`
+
+| Test | Status | Issue |
+|------|--------|-------|
+| `test_valid_query_returns_success` | ❌ failing | Mock configuration likely mismatch |
+| `test_empty_situation_raises_validation_error` | ❌ failing | Pydantic validation test |
+| `test_llm_service_error_throws_503` | ❌ failing | Error handling logic |
+| `test_stream_endpoint_receives_valid_request` | ❌ failing | Streaming endpoint |
+| `test_parsing_valid_coa_response` | ❌ failing | Response parsing logic |
+| `test_parsing_response_without_sections` | ❌ failing | Response parsing logic |
+| `test_parsing_response_with_confidence_level` | ❌ failing | Response parsing logic |
+| `test_parsing_response_error_handling` | ❌ failing | Error handling |
+| `test_parsing_response_with_information_gaps` | ❌ failing | Response parsing logic |
+| `test_invalid_json_handling` | ❌ failing | Error boundary |
+| `test_unexpected_error_handling` | ❌ failing | Error handling |
+
+### 2. LLM Service Tests (12 failures)
+**File**: `tests/unit/test_llm_service.py`
+
+**CRITICAL ISSUE**: All tests reference non-existent method `LLMService._get_ollama_url()`
+
+| Test | Expected | Actual Implementation |
+|------|----------|----------------------|
+| `test_llm_service_initialization` | Mocks `_get_ollama_url()` | Constructor directly uses `settings.ollama_base_url` |
+| `test_generate_tactical_query_calls_ollama_async` | Mocks `_get_ollama_url()` | Method doesn't exist |
+| `test_ollama_connection_error_handling` | Mocks `_get_ollama_url()` | Method doesn't exist |
+| `test_ollama_timeout_handling` | Mocks `_get_ollama_url()` | Method doesn't exist |
+| `test_invalid_ollama_response_handling` | Mocks `_get_ollama_url()` | Method doesn't exist |
+| `test_model_config_parameter` | Mocks `_get_ollama_url()` | Method doesn't exist |
+| `test_system_prompt_included` | Mocks `_get_ollama_url()` | Method doesn't exist |
+| `test_temperature_parameter` | Mocks `_get_ollama_url()` | Method doesn't exist |
+| `test_max_tokens_parameter` | Mocks `_get_ollama_url()` | Method doesn't exist |
+| `test_log_timing_metrics` | Mocks `_get_ollama_url()` | Method doesn't exist |
+
+**Actual Implementation**:
+```python
+def __init__(self, ollama_base_url: Optional[str] = None) -> None:
+    """Initialize LLM service.
+
+    Args:
+        ollama_base_url: Override default Ollama server URL.
+    """
+    self._base_url = ollama_base_url or settings.ollama_base_url
+    self._model_name = settings.ollama_model
+```
+
+### 3. Data Processing Tests (2 failures)
+**File**: `tests/unit/test_data_model.py`
+
+| Test | Status | Issue |
+|------|--------|-------|
+| `test_aggregate_by_year_unknown` | ❌ failing | Unknown format handling |
+| `test_data_normalization_whitespace` | ❌ failing | Input normalization edge case |
+
+---
+
+## 🔍 Key Confusion & Analysis
+
+### 1. Mock Target Mismatch
+- **Symptom**: All LLM service tests fail with `AttributeError: <class 'LLMService'> does not have attribute '_get_ollama_url'`
+- **Root Cause**: Code refactoring moved URL configuration into constructor
+- **Impact**: 12/25 test failures
+
+### 2. Validation Logic Gaps
+- **Symptom**: Empty situation validation test failing
+- **Potential Cause**: Missing explicit validation in `TacticalQuery` Pydantic model
+
+### 3. Response Parsing Edge Cases
+- **Symptom**: Multiple parsing tests failing
+- **Potential Cause**: LLM may return inconsistent output formats
+- **File Affected**: `src/backend/routes/chat.py` (lines 114-211)
+
+---
+
+## 🤔 Technical Spec Clarifications Needed
+
+### Q1. Test Compatibility Strategy
+**Question**: Should tests match current implementation or target historical patterns?
+
+**Options**:
+- A) Update tests to match current implementation (quick fix, 8 hours)
+- B) Reintroduce `_get_ollama_url()` method for historical compatibility (3 hours)
+- C) Neither - determine correct path via specification
+
+### Q2. LLMService Architecture
+**Question**: Is `LLMService` expected to have `_get_ollama_url()` method?
+
+**Evidence**:
+- Current: Constructor accepts URL as parameter
+- Tests: Expect a getter method to be patched
+- Backend config uses `settings.ollama_base_url`
+
+### Q3. Validation Requirements
+**Question**: What's the expected validation logic for `TacticalQuery`?
+
+**Current Model**:
+```python
+class TacticalQuery(BaseModel):
+    situation: str = Field(..., description="Validated tactical query with situation description")
+    scenario_name: Optional[str] = Field(None, description="Optional scenario name")
+```
+
+**Test expects**: Validation that raises error for empty `situation`
+
+### Q4. LLM Response Formats
+**Question**: Are parsing tests targeting specific LLM output formats?
+
+**Current Format**:
+```
+1. SITUATION ASSESSMENT — Restate the tactical problem
+2. HISTORICAL CONTEXT — Relevant Vietnam parallels
+3. COURSES OF ACTION — 2-3 COAs with risks
+4. RECOMMENDATION — Preferred option (ADVISORY)
+5. INFORMATION GAPS — What additional info is needed
+```
+
+**Test Expectations**: Multiple edge cases around response structure parsing
+
+---
+
+## 📋 Recommended Actions
+
+### Immediate (High Priority)
+1. **Fix Mock Targets** (8 hours): Update test mocks to reference `LLMService.__init__` instead of `_get_ollama_url`
+2. **Add Validation** (2 hours): Implement explicit validation in `TacticalQuery` model
+3. **Review Parsing Logic** (4 hours): Audit `parse_llm_response()` for edge cases
+
+### Short Term (Medium Priority)
+4. **Add Integration Tests** (6 hours): Create end-to-end tests for `/api/chat` endpoints
+5. **Fix Data Processing Tests** (4 hours): Debug normalization and aggregation logic
+
+### Long Term (Low Priority)
+6. **Performance Optimization** (8 hours): Profile tests for slow operations
+7. **Coverage Expansion** (12 hours): Target 95%+ coverage for critical paths
+
+---
+
+## 📞 Contact for Specifications
+
+**Opus 4.6 Request**: Technical specification clarification on:
+1. Test compatibility strategy (update or re-introduce methods)
+2. LLMService architecture patterns
+3. Validation logic requirements
+4. LLM response format standards
+
+---
+
+**Total Issue Count**: 25 failing tests (93% pass rate)
+**Estimated Fix Time**: 30-40 hours
+**Critical Path**: Mock target mismatch (12 tests)

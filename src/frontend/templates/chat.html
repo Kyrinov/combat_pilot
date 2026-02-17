@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TACOPS — Chat</title>
+    <link rel="stylesheet" href="/static/css/tacops-theme.css">
+    <link rel="stylesheet" href="https://wet-boew.github.io/themes-dist/GB-GC-intranet/dist/css/wet-boew.min.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.4.0/css/all.min.css">
+    <script src="https://wet-boew.github.io/themes-dist/GB-GC-intranet/dist/js/wet-boew.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+    <!-- Include common header and nav -->
+    <script type="module">
+        import './templates/base.js';
+    </script>
+
+    <main class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <h1 class="card-header">
+                        <i class="fas fa-comments"></i> Tactical Chat
+                    </h1>
+                    <div class="card-body">
+                        <p class="mb-3">
+                            Describe your tactical situation below and receive historically-informed analysis based on Vietnam War-era ground combat data.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% block content %}{% endblock %}
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <h2 class="card-header">Chat Session</h2>
+                    <div class="card-body">
+                        <div id="chat-container" class="chat-container">
+                            <div class="chat-message assistant">
+                                <div class="message-header">
+                                    <strong>TACOPS Advisor</strong>
+                                    <span class="message-time">Now</span>
+                                </div>
+                                <div class="message-body">
+                                    <p>Welcome to TACOPS. Describe your tactical situation below, and I'll provide historically-informed analysis and course of action recommendations based on Vietnam War-era combat data.</p>
+                                    <p class="mb-3"><em>Unofficial - Proof of Concept / Research Prototype</em></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-header">Message Input</h2>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="scenario-name">Scenario Name (Optional)</label>
+                            <input type="text" id="scenario-name" class="form-control" placeholder="e.g., Operation Tiger, Valley Combat, 1968">
+
+                            <div id="scenario-display" class="mt-3 hidden">
+                                <span class="font-bold">Scenario:</span> <span id="scenario-name-value"></span>
+                            </div>
+                        </div>
+
+                        <form class="form-group" id="chat-form">
+                            <label for="message-input">Tactical Situation Description</label>
+                            <textarea id="message-input" class="form-control" placeholder="Describe your tactical situation, including: friendly forces, enemy situation, terrain, weather, time of day, and any specific concerns or questions..."></textarea>
+                            <button id="send-button" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Submit for Analysis
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

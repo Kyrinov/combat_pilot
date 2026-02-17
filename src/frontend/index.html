@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TACOPS — Tactical Combat Operations Decision Support</title>
+    <link rel="stylesheet" href="/static/css/tacops-theme.css">
+    <link rel="stylesheet" href="https://wet-boew.github.io/themes-dist/GB-GC-intranet/dist/css/wet-boew.min.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.4.0/css/all.min.css">
+    <script src="https://wet-boew.github.io/themes-dist/GB-GC-intranet/dist/js/wet-boew.min.js"></script>
+    <style>
+        .landing-container {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .landing-title {
+            color: var(--gc-accent-primary);
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .landing-subtitle {
+            color: var(--gc-text-primary);
+            font-size: 1.5em;
+            margin-bottom: 40px;
+        }
+        .landing-description {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            color: var(--gc-text-primary);
+        }
+        .access-button {
+            font-size: 1.2em;
+            padding: 15px 40px;
+            margin: 20px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: white;
+            background-color: var(--gc-accent-primary);
+            transition: all 0.3s ease;
+        }
+        .access-button:hover {
+            background-color: #1a2634;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        .info-section {
+            margin-top: 60px;
+            text-align: left;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .info-section h2 {
+            color: var(--gc-accent-primary);
+            margin-bottom: 20px;
+        }
+        .info-section ul {
+            margin-left: 20px;
+            line-height: 1.9;
+        }
+        .classification-banner {
+            background-color: #D1E7DD;
+            border: 1px solid #badbcc;
+            color: #0f5132;
+            padding: 15px 20px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+        .classification-banner p {
+            margin: 0;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Canada.ca Header -->
+    <header id="wb-bnr">
+        <div class="container">
+            <div class="row">
+                <section class="col-sm-3 text-right" id="wb-srch">
+                    <h2>
+                        <a href="/" title="Search">
+                            <span class="wb-inv">Search</span>
+                            <i class="fas fa-search"></i>
+                        </a>
+                    </h2>
+                </section>
+                <section class="col-sm-9 col-lg-10 text-right">
+                    <nav role="navigation">
+                        <h2 class="wb-inv">Main information menu (SRG)</h2>
+                        <ul class="list-inline wb-inv">
+                            <li><a href="https://www.canada.ca/en.html">GCWeb</a></li>
+                        </ul>
+                    </nav>
+                </section>
+            </div>
+        </div>
+        <div class="alert alert-info" role="alert">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-10">
+                        <h3>UNCLASSIFIED — Proof of Concept / Research Prototype</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Application Bar -->
+    <div class="app-bar">
+        <div class="container">
+            <nav role="navigation">
+                <h2 class="wb-inv">Application menu</h2>
+                <ul class="app-bar-list">
+                    <li><a href="/"><i class="fas fa-compass"></i>Home</a></li>
+                    <li><a href="/api/chat/"><i class="fas fa-comments"></i>Chat</a></li>
+                    <li><a href="/map"><i class="fas fa-map-marked-alt"></i>Map</a></li>
+                    <li class="app-bar-section"><a href="https://www.canada.ca/en.html"><span class="wb-inv">GC</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Landing Content -->
+    <main class="container" id="wb-cont">
+        <div class="landing-container">
+            <h1 class="landing-title">TACOPS</h1>
+            <p class="landing-subtitle">Tactical Combat Operations Decision Support</p>
+
+            <div class="classification-banner">
+                <p>UNCLASSIFIED — Proof of Concept / Research Prototype</p>
+            </div>
+
+            <p class="landing-description">
+                The Tactical Combat Operations Decision Support system is a proof-of-concept tool 
+                designed to provide Canadian Forces commanders with historically-informed tactical 
+                analysis using Vietnam War-era combat data. This LLM-powered system leverages 
+                the GLM-4.7-Flash model to help analyze complex battlefield scenarios 
+                with insights derived from historical military operations.
+            </p>
+
+            <div class="access-button-container">
+                <a href="/api/chat/" class="access-button">
+                    <i class="fas fa-comments"></i> Access TACOPS Chat
+                </a>
+            </div>
+
+            <div class="info-section">
+                <h2><i class="fas fa-info-circle"></i> About TACOPS</h2>
+                <ul>
+                    <li><strong>Purpose:</strong> Historical analysis for tactical planning and CAF operations</li>
+                    <li><strong>Tech Stack:</strong> Python FastAPI, GLM-4.7-Flash LLM, FAISS vector database</li>
+                    <li><strong>Data Source:</strong> Vietnam War combat operations documentation</li>
+                    <li><strong>Status:</strong> Operational — 127 automated tests passing</li>
+                </ul>
+
+                <h2 style="margin-top: 40px;"><i class="fas fa-shield-alt"></i> Classification & Security</h2>
+                <p>This system is classified as UNCLASSIFIED for the purposes of this Proof of Concept 
+                / Research Prototype. All data processing occurs within controlled environments. Users should 
+                ensure compliance with organizational security policies and data handling procedures before 
+                accessing any operational content.</p>
+
+                <h2 style="margin-top: 40px;"><i class="fas fa-bolt"></i> System Information</h2>
+                <p>
+                    <strong>Version:</strong> 1.0.0-alpha<br>
+                    <strong>Last Updated:</strong> 2026-02-10<br>
+                    <strong>Status:</strong> Operational<br>
+                    <strong>Documentation:</strong> <a href="/api/docs" style="color: var(--gc-link-hover);">API Documentation</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- GCWeb Footer -->
+    <footer id="wb-info" role="contentinfo">
+        <h2 class="wb-inv">About this site</h2>
+        <div class="text-right">
+            <img src="/static/img/wmms-blk.svg" alt="Wordmark — Government of Canada">
+        </div>
+        <div class="row">
+            <div class="col-sm-12 text-center">
+                <nav role="navigation">
+                    <h3 class="wb-inv">Government of Canada footer</h3>
+                    <ul class="list-unstyled col-xs-12">
+                        <li><a href="https://www.canada.ca/en/transparency/transparency.html">About</a></li>
+                        <li><a href="https://www.canada.ca/en/transparency/security.html">Security</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
