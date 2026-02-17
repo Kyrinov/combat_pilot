@@ -342,7 +342,7 @@ async def stream_chat(request: Request) -> AsyncGenerator[str, None]:
 
         import httpx
 
-        async with httpx.AsyncClient(timeout=120.0) as client:
+        async with httpx.AsyncClient(timeout=600.0) as client:
             async with client.stream(
                 "POST",
                 f"{settings.ollama_base_url}/api/generate",

@@ -27,7 +27,7 @@ class Settings:
 
     # Ollama
     ollama_base_url: str = "http://localhost:11434"
-    ollama_model: str = "glm4.7-flash:q8_0"
+    ollama_model: str = "glm-4.7-flash:q8_0"
 
     # Database
     database_url: str = f"sqlite+aiosqlite:///{PROJECT_ROOT / 'tacops.db'}"

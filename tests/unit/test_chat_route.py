@@ -23,7 +23,7 @@ class MockOllamaClient:
         mock_response = Mock()
         mock_response.status_code = 200
         mock_response.json.return_value = {
-            "model": "glm4.7-flash:q8_0",
+            "model": "glm-4.7-flash:q8_0",
             "response": """Friendly infantry in contact
 
 **COURSES OF ACTION**
@@ -90,7 +90,7 @@ class MockOllamaResponse:
         mock_response = Mock()
         mock_response.status_code = 200
         mock_response.json.return_value = {
-            "model": "glm4.7-flash:q8_0",
+            "model": "glm-4.7-flash:q8_0",
             "response": """Friendly infantry in contact
 
 **COURSES OF ACTION**
@@ -145,7 +145,7 @@ class TestSubmitTacticalQuery:
         mock_service.generate_analysis = AsyncMock(return_value={
             "scenario_name": None,
             "analysis": "Friendly infantry in contact\n\n**COURSES OF ACTION**\n3. Attack from the north\nAdvantages: Good cover, Surprise\nDisadvantages: Difficult slope\nRisk Level: LOW\n\n**RECOMMENDATION**\nAttack from the north",
-            "model": "glm4.7-flash:q8_0",
+            "model": "glm-4.7-flash:q8_0",
         })
 
         with patch("src.backend.routes.chat.LLMService", return_value=mock_service):

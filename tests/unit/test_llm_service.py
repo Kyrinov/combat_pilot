@@ -41,7 +41,7 @@ class TestLLMService:
             ),
             patch(
                 "src.backend.services.llm_service.settings.ollama_model",
-                "glm4.7-flash:q8_0",
+                "glm-4.7-flash:q8_0",
             ),
             patch(
                 "src.backend.services.llm_service.LLMService._call_ollama",
@@ -66,7 +66,7 @@ class TestLLMService:
             ),
             patch(
                 "src.backend.services.llm_service.settings.ollama_model",
-                "glm4.7-flash:q8_0",
+                "glm-4.7-flash:q8_0",
             ),
             patch(
                 "src.backend.services.llm_service.LLMService._call_ollama",
@@ -90,7 +90,7 @@ class TestLLMService:
             ),
             patch(
                 "src.backend.services.llm_service.settings.ollama_model",
-                "glm4.7-flash:q8_0",
+                "glm-4.7-flash:q8_0",
             ),
             patch(
                 "src.backend.services.llm_service.LLMService._call_ollama",
@@ -115,7 +115,7 @@ class TestLLMService:
             ),
             patch(
                 "src.backend.services.llm_service.settings.ollama_model",
-                "glm4.7-flash:q8_0",
+                "glm-4.7-flash:q8_0",
             ),
             patch(
                 "src.backend.services.llm_service.LLMService._call_ollama"
@@ -133,7 +133,7 @@ class TestLLMService:
 
             assert isinstance(result, dict)
             assert result["analysis"] == "AI response text"
-            assert result["model"] == "glm4.7-flash:q8_0"
+            assert result["model"] == "glm-4.7-flash:q8_0"
 
     @pytest.mark.asyncio
     async def test_call_ollama_system_prompt_not_included_in_response(self) -> None:
@@ -157,12 +157,12 @@ class TestLLMService:
             ),
             patch(
                 "src.backend.services.llm_service.settings.ollama_model",
-                "glm4.7-flash:q8_0",
+                "glm-4.7-flash:q8_0",
             ),
         ):
             service = LLMService()
 
-            assert service._model_name == "glm4.7-flash:q8_0"
+            assert service._model_name == "glm-4.7-flash:q8_0"
 
     def test_context_parameter_is_hardcoded(self) -> None:
         """Test that context size parameter is correctly configured in _call_ollama method."""
@@ -190,7 +190,7 @@ class TestLLMService:
             ),
             patch(
                 "src.backend.services.llm_service.settings.ollama_model",
-                "glm4.7-flash:q8_0",
+                "glm-4.7-flash:q8_0",
             ),
             patch.object(LLMService, "_call_ollama", mock_call_ollama),
         ):
@@ -200,5 +200,5 @@ class TestLLMService:
 
             assert isinstance(result, dict)
             assert isinstance(result["analysis"], str)
-            assert result["model"] == "glm4.7-flash:q8_0"
+            assert result["model"] == "glm-4.7-flash:q8_0"
             mock_call_ollama.assert_called_once_with("Test situation", rag_context=None)

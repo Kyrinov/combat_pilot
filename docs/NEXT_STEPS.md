@@ -57,9 +57,17 @@ The chat button had 4 bugs that were all fixed:
 **Lesson:** Always escape `/` inside JS regex literals as `\/`. An unescaped `/` silently
 terminates the regex and causes a SyntaxError that prevents the entire module from loading.
 
+## RESOLVED: Wrong Ollama Model Name (Fixed 2026-02-16)
+
+Config had `glm4.7-flash:q8_0` (no hyphen) but Ollama's actual model name is
+`glm-4.7-flash:q8_0` (with hyphen). Every LLM request failed with "model not found."
+
+Fixed in `config.py` and all test files. The correct name is **`glm-4.7-flash:q8_0`**.
+Always use `settings.ollama_model` rather than hardcoding the model name.
+
 ---
 
-## SUBSEQUENT TASKS (after the button fix)
+## SUBSEQUENT TASKS
 
 ### Tier 1: End-to-End Verification
 

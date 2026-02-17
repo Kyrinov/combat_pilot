@@ -93,7 +93,7 @@ TACTICAL QUERY: {prompt}
 5. INFORMATION GAPS — What additional information would improve this analysis"""
         )
 
-        async with httpx.AsyncClient(timeout=120.0) as client:
+        async with httpx.AsyncClient(timeout=600.0) as client:
             try:
                 messages = [
                     {"role": "system", "content": system_prompt.strip()},
@@ -145,6 +145,11 @@ TACTICAL QUERY: {prompt}
             except json.JSONDecodeError as e:
                 logger.error("ollama_json_decode_error", error=str(e))
                 raise LLMInferenceError("Failed to parse Ollama response") from e
+            except httpx.ReadTimeout as e:
+                logger.error("ollama_read_timeout", timeout=600)
+                raise LLMInferenceError(
+                    "LLM took too long to respond (timeout 600s)"
+                ) from e
 
     async def generate_analysis(
         self,

@@ -151,9 +151,9 @@ class TestInfoResponse:
             name="TACOPS",
             version="0.1.0",
             description="Tactical advisor",
-            ollama_model="glm4.7-flash:q8_0",
+            ollama_model="glm-4.7-flash:q8_0",
         )
 
         assert response.name == "TACOPS"
         assert response.version == "0.1.0"
-        assert response.ollama_model == "glm4.7-flash:q8_0"
+        assert response.ollama_model == "glm-4.7-flash:q8_0"
